@@ -228,7 +228,7 @@ export async function getCookbookFilterOptions(): Promise<{
 
 export async function getCourseFilterOptions(
     search: string
-): Promise<FilterOption[]> {
+): Promise<{ items: FilterOption[]; hasMore: boolean }> {
     const normalized = search.toLowerCase().replace(/\s+/g, '')
     const courses = await prisma.course.findMany({
         select: {
@@ -242,7 +242,10 @@ export async function getCourseFilterOptions(
         orderBy: { value: 'asc' },
         take: 31,
     })
-    return courses
+    return {
+        items: courses.slice(0, 15),
+        hasMore: courses.length > 15,
+    }
 }
 
 function primarySearchWhere(

@@ -54,14 +54,6 @@ export async function Trending() {
         }
     })
 
-    console.log(
-        recipes.map((r) => ({
-            id: r.id,
-            cuisines: r.cuisines,
-            tags: r.tags,
-        }))
-    )
-
     return (
         <section className="relative container flex flex-col">
             <div className="mb-12 flex flex-col items-center text-center">

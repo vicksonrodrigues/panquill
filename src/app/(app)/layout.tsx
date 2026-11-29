@@ -3,6 +3,7 @@ import { NavMain } from '@/components/layout/sidebar/nav-main'
 import SiteHeader from '@/components/layout/siteHeader/site-header'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { siteLogoUrl, siteName } from '@/data/siteDetails'
+import PanquillAIDrawer from '@/features/ai-chat/PanquillAIDrawer'
 import { SidebarUserButton } from '@/features/users/components/SidebarUserButton'
 import React from 'react'
 
@@ -23,7 +24,10 @@ export default function AppLayout({
                         footerButton={<SidebarUserButton />}
                     />
                     <SidebarInset>
-                        <div className="flex flex-1 flex-col">{children}</div>
+                        <div className="flex flex-1 flex-col">
+                            {children}
+                            <PanquillAIDrawer />
+                        </div>
                     </SidebarInset>
                 </div>
             </SidebarProvider>

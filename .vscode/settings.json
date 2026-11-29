@@ -1,5 +1,6 @@
 {
     "typescript.tsdk": "node_modules\\typescript\\lib",
     "chat.utilityModel": "customendpoint/qwen3.5-4b",
-    "chat.utilitySmallModel": "customendpoint/qwen3.5-4b"
+    "chat.utilitySmallModel": "customendpoint/qwen3.5-4b",
+    "js/ts.tsdk.path": "node_modules\\typescript\\lib"
 }

@@ -1,9 +1,20 @@
 import type { NextConfig } from 'next'
+import './src/data/env/client'
+import './src/data/env/server'
+import './src/data/env/database'
 
 const nextConfig: NextConfig = {
     /* config options here */
     reactStrictMode: true,
     cacheComponents: true,
+    turbopack: {
+        rules: {
+            '*.svg': {
+                loaders: ['@svgr/webpack'],
+                as: '*.js',
+            },
+        },
+    },
     images: {
         remotePatterns: [
             {

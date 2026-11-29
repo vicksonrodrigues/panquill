@@ -1,8 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Sparkles } from 'lucide-react'
-
+import { ArrowRight } from 'lucide-react'
+import Quillo from '@/assets/icons/quillo.svg'
+import { Button } from '@/components/ui/button'
+import { useAIChat } from '@/services/ai/context/ai-chat-context'
 const CASES = [
     {
         label: 'Ingredient swap',
@@ -32,6 +34,7 @@ const CASES = [
 
 export function AskAI() {
     const [index, setIndex] = useState(0)
+    const { open, setOpen } = useAIChat()
 
     useEffect(() => {
         const id = setInterval(
@@ -47,21 +50,21 @@ export function AskAI() {
         <div className="border-border border-l-primary bg-card relative flex flex-col items-center justify-between gap-10 overflow-hidden rounded-lg border border-l-4 p-9 md:flex-row">
             <div className="relative z-10 max-w-xl">
                 <div className="text-primary mb-3 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Panquill AI
+                    <Quillo className="h-3.5 w-3.5" />
+                    Quillo AI
                 </div>
                 <h2 className="text-card-foreground mb-2 text-2xl font-bold">
-                    Missing an ingredient? Ask the AI.
+                    Missing an ingredient? Ask the Quillo.
                 </h2>
                 <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
                     Tell the assistant what&apos;s in your kitchen and it
                     rewrites any recipe on the spot — swap ingredients, adjust
                     for the equipment you have, or make it lighter.
                 </p>
-                <button className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold transition-colors">
-                    Ask the AI
+                <Button size={'lg'} onClick={() => setOpen(true)}>
+                    Ask the Quillo AI
                     <ArrowRight className="h-4 w-4" />
-                </button>
+                </Button>
             </div>
 
             <div className="relative z-10 w-full flex-shrink-0 md:w-72">

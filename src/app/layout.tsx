@@ -4,6 +4,7 @@ import './globals.css'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { ClerkProvider } from '@/services/clerk/components/ClerkProvider'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { AIChatProvider } from '@/services/ai/context/ai-chat-context'
 
 const fontSans = Inter({
     subsets: ['latin'],
@@ -46,7 +47,9 @@ export default function RootLayout({
                     disableTransitionOnChange
                 >
                     <ClerkProvider>
-                        <TooltipProvider>{children}</TooltipProvider>
+                        <TooltipProvider>
+                            <AIChatProvider>{children}</AIChatProvider>
+                        </TooltipProvider>
                     </ClerkProvider>
                 </ThemeProvider>
             </body>

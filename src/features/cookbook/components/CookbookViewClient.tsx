@@ -9,8 +9,8 @@ import {
     CookbookSearchField,
     FilterOption,
 } from '../types'
-import { DEFAULT_FILTERS } from './CookbookView'
 import { searchCookbookRecipesAction } from '../actions'
+import { DEFAULT_FILTERS } from '../constants'
 
 interface CookBookViewClientProps {
     initialRecipes: CookbookRecipeCard[]
@@ -31,6 +31,7 @@ export default function CookbookViewClient({
     const [page, setPage] = useState(1)
     const [recipes, setRecipes] = useState(initialRecipes)
     const [totalCount, setTotalCount] = useState(initialTotalCount)
+    const [suggestions, setSuggestions] = useState<string[]>([])
     const [isPending, startTransition] = useTransition()
     const isFirstRender = useRef(true)
 
@@ -59,12 +60,23 @@ export default function CookbookViewClient({
             isFirstRender.current = false
             return
         }
-        const handle = setTimeout(() => {
-            startTransition(async () => {
-                const result = await searchCookbookRecipesAction(filters)
-            })
-        })
-    })
+        const handle = setTimeout(
+            () => {
+                startTransition(async () => {
+                    const result = await searchCookbookRecipesAction(
+                        filters,
+                        page
+                    )
+                    setRecipes(result.recipes)
+                    setTotalCount(result.totalCount)
+                    setSuggestions(result.suggestions ?? [])
+                })
+            },
+            filters.query ? 300 : 0
+        )
+
+        return () => clearTimeout(handle)
+    }, [filters, page])
     return (
         <div className="space-y-6">
             <CookbookSearch />

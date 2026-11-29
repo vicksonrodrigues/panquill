@@ -2,17 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { getCookbookFilterOptions, searchCookbookRecipes } from '../db/queries'
 import { CookbookFilters } from '../types'
 import CookbookViewClient from './CookbookViewClient'
-
-export const DEFAULT_FILTERS: CookbookFilters = {
-    searchField: 'all',
-    query: '',
-    courseId: null,
-    cuisineIds: [],
-    tagIds: [],
-    maxTotalMins: null,
-    minRating: null,
-    sort: 'popular',
-}
+import { DEFAULT_FILTERS } from '../constants'
 
 export async function CookbookView() {
     const { userId } = await auth()

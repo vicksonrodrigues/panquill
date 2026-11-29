@@ -36,7 +36,9 @@ export async function findIngredients(search: string) {
     })
 }
 
-export async function findTools(search: string) {
+export async function findTools(
+    search: string
+): Promise<{ items: FilterOption[]; hasMore: boolean }> {
     const normalized = search.toLowerCase().replace(/\s+/g, '')
     const results = await prisma.tool.findMany({
         where: { value: { contains: normalized, mode: 'insensitive' } },
