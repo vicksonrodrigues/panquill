@@ -49,6 +49,7 @@
         "zod": "^4.4.3"
     },
     "devDependencies": {
+        "@clerk/eslint-plugin": "^0.2.0",
         "@svgr/webpack": "^8.1.0",
         "@tailwindcss/postcss": "^4.3.3",
         "@tailwindcss/typography": "^0.5.20",
