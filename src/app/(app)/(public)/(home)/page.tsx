@@ -1,16 +1,12 @@
 import {
     HeroSection,
-    Trending,
     AskAI,
-    LastViewed,
-    EditorChoice,
-    Recommendation,
+    PersonalizedSections,
+    PublicSections,
 } from '@/features/dashboard'
-import { auth } from '@clerk/nextjs/server'
-import { Suspense } from 'react'
 
 export default async function Home() {
-    const { userId } = await auth()
+    await new Promise((resolve) => setTimeout(resolve, 3000))
     return (
         <section className="relative">
             <div className="from-accent dark:from-secondary pointer-events-none absolute inset-x-0 top-0 h-[100vh] rounded-xl bg-radial-[circle_farthest-side_at_50%_20px] to-transparent" />
@@ -18,12 +14,8 @@ export default async function Home() {
                 <div className="flex flex-col items-center gap-20 pb-5">
                     <HeroSection />
                     <AskAI />
-                    {userId && <LastViewed userId={userId} />}
-                    {userId && <Recommendation userId={userId} />}
-                    <Suspense fallback="..Loading Trending">
-                        <Trending />
-                    </Suspense>
-                    <EditorChoice />
+                    <PersonalizedSections />
+                    <PublicSections />
                 </div>
             </div>
         </section>

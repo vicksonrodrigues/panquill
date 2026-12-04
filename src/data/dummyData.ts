@@ -1207,7 +1207,7 @@ export const dummyRecommended: RecommendedRecipe[] = [
     },
 ]
 
-export const dummyRecentlyViewed: RecentlyViewedRecipe[] = [
+/* export const dummyRecentlyViewed: RecentlyViewedRecipe[] = [
     {
         id: '1',
         url: '/recipes/paneer-butter-masala',
@@ -1250,7 +1250,7 @@ export const dummyRecentlyViewed: RecentlyViewedRecipe[] = [
         title: 'Classic Beef Lasagna',
         viewedAtLabel: '3d ago',
     },
-]
+] */
 
 export const dummyEditorsChoice: EditorsChoiceRecipe[] = [
     {

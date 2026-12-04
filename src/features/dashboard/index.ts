@@ -1,7 +1,5 @@
-export { Recommendation } from './components/Recommendation'
+export { PersonalizedSections } from './components/PersonalizedSections'
+export { PublicSections } from './components/PublicSections'
 
 export { HeroSection } from './components/HeroSection'
-export { EditorChoice } from './components/EditorChoice'
-export { Trending } from './components/Trending'
 export { AskAI } from './components/AskAI'
-export { LastViewed } from './components/LastViewed'

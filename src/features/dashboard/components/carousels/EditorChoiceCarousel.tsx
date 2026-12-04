@@ -3,8 +3,7 @@ import { CarouselItem } from '@/components/ui/carousel'
 import { RecipeCardBody } from '@/features/recipes/components/cards/RecipeCardBody'
 import Image from 'next/image'
 import React from 'react'
-import { getEditorsChoice } from '../db/queries'
-
+import { getEditorsChoice } from '../../db/queries'
 export interface EditorsChoiceRecipe {
     id: string
     url: string
@@ -20,7 +19,7 @@ export interface EditorsChoiceRecipe {
     author: { name: string; isAdminRecipe: boolean }
 }
 
-export async function EditorChoice() {
+export async function EditorChoiceCarousel() {
     const editorsChoiceRecipe = await getEditorsChoice()
     const recipes: EditorsChoiceRecipe[] = editorsChoiceRecipe.map(
         (recipe, index) => {
@@ -57,39 +56,28 @@ export async function EditorChoice() {
     )
     if (recipes.length === 0) return null
     return (
-        <section className="relative container flex flex-col">
-            <div className="mb-12 flex flex-col items-center text-center">
-                <h2 className="text-xl font-medium tracking-tight md:text-2xl lg:text-3xl">
-                    Editor&apos;s Choice
-                </h2>
-                <p className="text-muted-foreground mt-4 max-w-2xl text-lg">
-                    Curated by the Panquill team — recipes worth adding to your
-                    rotation.
-                </p>
-            </div>
-            <CustomCarousel>
-                {recipes.map((r) => (
-                    <CarouselItem
-                        key={r.id}
-                        className={`my-1 flex min-w-0 shrink-0 grow-0 basis-full pl-6 sm:basis-1/2 md:basis-1/2 lg:basis-1/4`}
+        <CustomCarousel>
+            {recipes.map((r) => (
+                <CarouselItem
+                    key={r.id}
+                    className={`my-1 flex min-w-0 shrink-0 grow-0 basis-full pl-6 sm:basis-1/2 md:basis-1/2 lg:basis-1/4`}
+                >
+                    <a
+                        href={r.id}
+                        className="group border-border bg-card hover:border-primary/45 flex h-full w-full flex-col overflow-hidden rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-lg"
                     >
-                        <a
-                            href={r.id}
-                            className="group border-border bg-card hover:border-primary/45 flex h-full w-full flex-col overflow-hidden rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                        >
-                            <div className="bg-muted relative aspect-[4/3] w-full">
-                                <Image
-                                    src={r.image}
-                                    alt={r.title}
-                                    fill
-                                    className="object-cover object-center"
-                                />
-                            </div>
-                            <RecipeCardBody {...r} />
-                        </a>
-                    </CarouselItem>
-                ))}
-            </CustomCarousel>
-        </section>
+                        <div className="bg-muted relative aspect-[4/3] w-full">
+                            <Image
+                                src={r.image}
+                                alt={r.title}
+                                fill
+                                className="object-cover object-center"
+                            />
+                        </div>
+                        <RecipeCardBody {...r} />
+                    </a>
+                </CarouselItem>
+            ))}
+        </CustomCarousel>
     )
 }
