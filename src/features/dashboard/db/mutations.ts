@@ -27,12 +27,15 @@ export async function rotateEditorsChoice(limit = 4) {
 
     const picked = shuffle(pool).slice(0, limit)
 
-    const output = await prisma.$transaction([
+    const [deleted, created] = await prisma.$transaction([
         prisma.editorsChoice.deleteMany({}),
         prisma.editorsChoice.createMany({
             data: picked.map((r, index) => ({ recipeId: r.id, order: index })),
         }),
     ])
 
-    return output
+    return {
+        deletedCount: deleted.count,
+        createdCount: created.count,
+    }
 }

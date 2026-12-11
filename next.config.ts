@@ -5,9 +5,6 @@ import './src/data/env/database'
 
 const nextConfig: NextConfig = {
     /* config options here */
-    /* experimental: {
-        globalNotFound: true,
-    }, */
     reactStrictMode: true,
     cacheComponents: true,
     turbopack: {

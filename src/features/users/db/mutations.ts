@@ -29,4 +29,5 @@ export async function updateUser(id: string, user: UserUpdateDBInput) {
 
 export async function deleteUser(id: string) {
     await prisma.user.delete({ where: { id } })
+    revalidateUserCache(id)
 }

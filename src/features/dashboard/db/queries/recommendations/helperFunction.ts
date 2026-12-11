@@ -1,5 +1,5 @@
 import { RECOMMENDATION_WEIGHTS } from '@/data/constantVariables'
-import { RecSignalSource, RecWeightEntry } from './types'
+import { RecSignalSource, RecWeightEntry } from '../../../types'
 
 export function addWeights(
     tagWeights: Map<string, RecWeightEntry>,

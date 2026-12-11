@@ -5,3 +5,4 @@ export interface RecWeightEntry {
     label: string
     sources: Set<RecSignalSource>
 }
+export type ScoredRec = { id: string; reason: string }

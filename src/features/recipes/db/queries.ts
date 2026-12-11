@@ -1,5 +1,6 @@
 import { prisma } from '@/prisma/db'
 import { FullRecipeView, recipeWithDetailsInclude } from '../types'
+import { FilterOption } from '@/features/cookbook'
 
 export async function findCourses(search: string) {
     const allCourseData = await prisma.course.findMany({
