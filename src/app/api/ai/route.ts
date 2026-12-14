@@ -3,6 +3,7 @@ import { createUIMessageStreamResponse, toUIMessageStream, UIMessage } from 'ai'
 import { NextResponse } from 'next/server'
 
 export async function POST(req: Request) {
+    //await auth.protect()
     try {
         const { messages }: { messages: UIMessage[] } = await req.json()
 
