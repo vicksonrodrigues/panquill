@@ -52,6 +52,7 @@ export async function getEditorsChoice() {
     cacheLife('weeks')
     cacheTag(getEditorsChoiceGlobalTag())
     const picks = await prisma.editorsChoice.findMany({
+        where: { recipe: { isPublished: true } },
         orderBy: { order: 'asc' },
         include: {
             recipe: {

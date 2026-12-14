@@ -20,6 +20,7 @@ import {
 
 import { z } from 'zod'
 import { revalidateUserRecommendations } from '@/features/dashboard/db/cache/recommendations'
+import { revalidateRecipe } from '../db/cache/recipes'
 
 const ratingSchema = z.number().int().min(1).max(5)
 
@@ -65,6 +66,7 @@ export async function toggleFavouriteRecipe(recipeId: string) {
         await createFavourite(userId, recipeId)
     }
     revalidateUserRecommendations(userId)
+    revalidateRecipe(recipeId)
     const favouriteCount = await countFavourites(recipeId)
 
     return { success: true as const, isFavourited: !existing, favouriteCount }
@@ -79,7 +81,7 @@ export async function rateRecipe(recipeId: string, rating: number) {
     await upsertRating(userId, recipeId, rating)
 
     revalidateUserRecommendations(userId)
-
+    revalidateRecipe(recipeId)
     const { averageRating, ratingCount } = await getAggregateRating(recipeId)
 
     return {

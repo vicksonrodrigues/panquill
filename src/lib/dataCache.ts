@@ -1,4 +1,5 @@
-type CacheTag = 'trending' | 'users' | 'editors-choice' | 'recommendations'
+type CacheTag =
+    'trending' | 'users' | 'editors-choice' | 'recommendations' | 'recipe'
 
 export function getGlobalTag(tag: CacheTag) {
     return `global:${tag}` as const

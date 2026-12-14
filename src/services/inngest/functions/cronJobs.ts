@@ -2,6 +2,8 @@ import { computeHotScores } from '@/features/recipes/db/mutations'
 import { inngest } from '../client'
 import { rotateEditorsChoice } from '@/features/dashboard/db/mutations'
 import { env } from '@/data/env/server'
+import { revalidateTrendingCache } from '@/features/dashboard/db/cache/trending'
+import { revalidateEditorsChoiceCache } from '@/features/dashboard/db/cache/editorsChoice'
 
 export const computeHotScoresCron = inngest.createFunction(
     {
@@ -14,26 +16,9 @@ export const computeHotScoresCron = inngest.createFunction(
         })
         if (count > 0) {
             await step.run('invalidate-trending-cache', async () => {
-                const url = new URL(
-                    '/api/internal/revalidate-trending',
-                    env.APP_URL
-                )
+                revalidateTrendingCache()
 
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        Authorization: `Bearer ${env.INNGEST_REVALIDATE_SECRET}`,
-                    },
-                    cache: 'no-store',
-                })
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Trending cache invalidation failed: ${response.status}`
-                    )
-                }
-
-                return response.json()
+                return { ok: true }
             })
         }
 
@@ -59,25 +44,8 @@ export const rotateEditorsChoiceCron = inngest.createFunction(
         )
         if (createdCount > 0) {
             await step.run('invalidate-editors-choice', async () => {
-                const url = new URL(
-                    '/api/internal/revalidate-editorsChoice',
-                    env.APP_URL
-                )
-
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        Authorization: `Bearer ${env.INNGEST_REVALIDATE_SECRET}`,
-                    },
-                    cache: 'no-store',
-                })
-
-                if (!response.ok) {
-                    throw new Error(
-                        `Trending cache invalidation failed: ${response.status}`
-                    )
-                }
-                return response.json()
+                revalidateEditorsChoiceCache()
+                return { ok: true }
             })
         }
         console.log(

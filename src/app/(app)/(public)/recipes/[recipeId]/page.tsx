@@ -1,3 +1,4 @@
+import NotFound from '@/app/not-found'
 import RecipeFullView from '@/features/recipes/components/preview/recipe-full-view'
 import { getRecipeFromId } from '@/features/recipes/db/queries'
 import { auth } from '@clerk/nextjs/server'
@@ -13,13 +14,10 @@ export default async function RecipePage({
     const { userId } = await auth()
 
     const fullRecipeData = await getRecipeFromId(recipeId, userId)
+    if (!fullRecipeData) return NotFound()
     return (
         <div className="@container/main">
-            {fullRecipeData ? (
-                <RecipeFullView fullRecipeData={fullRecipeData} />
-            ) : (
-                <p>404</p>
-            )}
+            <RecipeFullView fullRecipeData={fullRecipeData} />
         </div>
     )
 }

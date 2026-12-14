@@ -1,6 +1,8 @@
 import { prisma } from '@/prisma/db'
 import { FullRecipeView, recipeWithDetailsInclude } from '../types'
 import { FilterOption } from '@/features/cookbook'
+import { cacheLife, cacheTag } from 'next/cache'
+import { getRecipeTag } from './cache/recipes'
 
 export async function findCourses(search: string) {
     const allCourseData = await prisma.course.findMany({
@@ -54,38 +56,45 @@ export async function findTools(
     }
 }
 
-export async function getRecipeFromId(
-    id: string,
-    currentUserId: string | null
-): Promise<FullRecipeView | null> {
-    const [
-        recipe,
-        favouriteCount,
-        ratingAgg,
-        currentUserFavourite,
-        currentUserRatingRow,
-    ] = await Promise.all([
+async function getPublicRecipe(id: string) {
+    'use cache'
+    cacheLife('minutes')
+    cacheTag(getRecipeTag(id))
+
+    const [recipe, favouriteCount, ratingAgg] = await Promise.all([
         prisma.recipe.findUnique({
-            where: { id: id },
+            where: { id },
             include: recipeWithDetailsInclude,
         }),
         countFavourites(id),
         getAggregateRating(id),
-        currentUserId
-            ? findFavourite(currentUserId, id)
-            : Promise.resolve(null),
-        currentUserId
-            ? findUserRating(currentUserId, id)
-            : Promise.resolve(null),
     ])
+    return { recipe, favouriteCount, ratingAgg }
+}
 
-    if (!recipe) return null
+export async function getRecipeFromId(
+    id: string,
+    currentUserId: string | null
+): Promise<FullRecipeView | null> {
+    const [pub, currentUserFavourite, currentUserRatingRow] = await Promise.all(
+        [
+            getPublicRecipe(id),
+            currentUserId
+                ? findFavourite(currentUserId, id)
+                : Promise.resolve(null),
+            currentUserId
+                ? findUserRating(currentUserId, id)
+                : Promise.resolve(null),
+        ]
+    )
+
+    if (!pub.recipe) return null
 
     return {
-        ...recipe,
-        favouriteCount,
-        averageRating: ratingAgg.averageRating,
-        ratingCount: ratingAgg.ratingCount,
+        ...pub.recipe,
+        favouriteCount: pub.favouriteCount,
+        averageRating: pub.ratingAgg.averageRating,
+        ratingCount: pub.ratingAgg.ratingCount,
         isFavouritedByCurrentUser: Boolean(currentUserFavourite),
         currentUserRating: currentUserRatingRow?.rating ?? null,
     }
