@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/providers/theme-provider'
 import { ClerkProvider } from '@/services/clerk/components/ClerkProvider'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AIChatProvider } from '@/services/ai/context/ai-chat-context'
+import { Toaster } from '@/components/ui/toast'
 
 const fontSans = Inter({
     subsets: ['latin'],
@@ -50,6 +51,7 @@ export default function RootLayout({
                         <TooltipProvider>
                             <AIChatProvider>{children}</AIChatProvider>
                         </TooltipProvider>
+                        <Toaster />
                     </ClerkProvider>
                 </ThemeProvider>
             </body>
