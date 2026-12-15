@@ -26,7 +26,11 @@ export default function ChatHeader() {
             </div>
             <DrawerClose
                 render={
-                    <Button size="icon-lg" variant={'ghost'}>
+                    <Button
+                        size="icon-lg"
+                        variant={'ghost'}
+                        aria-label="Close Quillo"
+                    >
                         <PanelRightClose />
                     </Button>
                 }

@@ -17,6 +17,9 @@ export default function SaveProgressButton({
             onClick={onSave}
             disabled={saveState === 'saving'}
             title="Save Progress"
+            aria-label={
+                saveState === 'saved' ? 'Progress saved' : 'Save progress'
+            }
         >
             {saveState === 'saved' ? (
                 <Check className="size-3.5" />

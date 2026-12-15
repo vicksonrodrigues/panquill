@@ -1,8 +1,8 @@
 import { auth } from '@clerk/nextjs/server'
 import { getCookbookFilterOptions, searchCookbookRecipes } from '../db/queries'
-import { CookbookFilters } from '../types'
 import CookbookViewClient from './CookbookViewClient'
 import { DEFAULT_FILTERS } from '../constants'
+import { Suspense } from 'react'
 
 export async function CookbookView() {
     const { userId } = await auth()
@@ -14,12 +14,14 @@ export async function CookbookView() {
 
     console.log('Data', initial, filterOptions)
     return (
-        <CookbookViewClient
-            initialRecipes={initial.recipes}
-            initialTotalCount={initial.totalCount}
-            courses={filterOptions.courses}
-            cuisines={filterOptions.cuisines}
-            tags={filterOptions.tags}
-        />
+        <Suspense fallback={'Loading...'}>
+            <CookbookViewClient
+                initialRecipes={initial.recipes}
+                initialTotalCount={initial.totalCount}
+                courses={filterOptions.courses}
+                cuisines={filterOptions.cuisines}
+                tags={filterOptions.tags}
+            />
+        </Suspense>
     )
 }

@@ -59,6 +59,11 @@ export function RecipeCard({ data, favourite }: RecipeCardType) {
                 <Button
                     variant="ghost"
                     className="absolute top-4 right-4 size-10"
+                    aria-label={
+                        favourite
+                            ? `Remove ${data.title} from favourites`
+                            : `Add ${data.title} to favourites`
+                    }
                 >
                     {favourite ? (
                         <HeartIcon
