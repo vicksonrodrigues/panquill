@@ -17,11 +17,12 @@ export async function LastViewedCarousel({ userId }: { userId: string }) {
                         href={r.url}
                         className="group border-border bg-card hover:border-primary/45 flex h-full w-full flex-col overflow-hidden rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-lg"
                     >
-                        <div className="bg-muted relative aspect-[4/3] w-full">
+                        <div className="bg-muted relative aspect-4/3 w-full">
                             <Image
                                 src={r.image}
                                 alt={r.title}
                                 fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 className="object-cover object-center"
                             />
                         </div>

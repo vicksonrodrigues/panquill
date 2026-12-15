@@ -25,40 +25,37 @@ export interface RecommendedRecipe {
 export async function RecommendationCarousel({ userId }: { userId: string }) {
     const recommendationRecipe = await getRecommendationRecipes(userId)
 
-    const recipes: RecommendedRecipe[] = recommendationRecipe.map(
-        (recipe, index) => {
-            const cuisines = recipe.recipeCuisines.filter((rc) => rc.isPrimary)
-            const tags = recipe.recipeTags.filter((rc) => rc.isPrimary)
+    const recipes: RecommendedRecipe[] = recommendationRecipe.map((recipe) => {
+        const cuisines = recipe.recipeCuisines.filter((rc) => rc.isPrimary)
+        const tags = recipe.recipeTags.filter((rc) => rc.isPrimary)
 
-            return {
-                id: recipe.id,
-                url: `/recipes/${recipe.id}`, // or a slug field
-                image: recipe.imageUrl ?? '/placeholder-recipe.jpg',
-                title: recipe.title,
-                description: recipe.description,
-                course: recipe.course.label,
-                cuisines: (cuisines.length > 0
-                    ? cuisines
-                    : recipe.recipeCuisines.slice(0, 1)
-                ).map((rc) => rc.cuisine.label),
-                tags: (tags.length > 0
-                    ? tags
-                    : recipe.recipeTags.slice(0, 1)
-                ).map((rc) => rc.tag.label),
-                totalMins:
-                    (recipe.prepTime ?? 0) +
-                    (recipe.cookTime ?? 0) +
-                    (recipe.passiveTime ?? 0),
-                viewCount: recipe.viewCount ?? 0,
-                saveCount: recipe._count.favouritesRecipes,
-                author: {
-                    name: `${recipe.author.firstName} ${recipe.author.lastName ?? ''}`.trim(),
-                    isAdminRecipe: recipe.isAdminRecipe ?? false,
-                },
-                reason: recipe.reason,
-            }
+        return {
+            id: recipe.id,
+            url: `/recipes/${recipe.id}`, // or a slug field
+            image: recipe.imageUrl ?? '/placeholder-recipe.jpg',
+            title: recipe.title,
+            description: recipe.description,
+            course: recipe.course.label,
+            cuisines: (cuisines.length > 0
+                ? cuisines
+                : recipe.recipeCuisines.slice(0, 1)
+            ).map((rc) => rc.cuisine.label),
+            tags: (tags.length > 0 ? tags : recipe.recipeTags.slice(0, 1)).map(
+                (rc) => rc.tag.label
+            ),
+            totalMins:
+                (recipe.prepTime ?? 0) +
+                (recipe.cookTime ?? 0) +
+                (recipe.passiveTime ?? 0),
+            viewCount: recipe.viewCount ?? 0,
+            saveCount: recipe._count.favouritesRecipes,
+            author: {
+                name: `${recipe.author.firstName} ${recipe.author.lastName ?? ''}`.trim(),
+                isAdminRecipe: recipe.isAdminRecipe ?? false,
+            },
+            reason: recipe.reason,
         }
-    )
+    })
 
     if (recipes.length === 0) return null
 
@@ -73,11 +70,12 @@ export async function RecommendationCarousel({ userId }: { userId: string }) {
                         href={r.url}
                         className="group border-border bg-card hover:border-primary/45 flex h-full w-full flex-col overflow-hidden rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-lg"
                     >
-                        <div className="bg-muted relative aspect-[4/3] w-full">
+                        <div className="bg-muted relative aspect-4/3 w-full">
                             <Image
                                 src={r.image}
                                 alt={r.title}
                                 fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 className="object-cover object-center"
                             />
                             <span className="border-primary/35 bg-background/80 text-primary absolute top-2 left-2 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-semibold backdrop-blur-sm">

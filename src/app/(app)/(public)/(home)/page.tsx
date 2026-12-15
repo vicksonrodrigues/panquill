@@ -4,6 +4,7 @@ import {
     PersonalizedSections,
     PublicSections,
 } from '@/features/dashboard'
+import { Suspense } from 'react'
 
 export default async function Home() {
     return (
@@ -13,7 +14,9 @@ export default async function Home() {
                 <div className="flex flex-col items-center gap-20 pb-5">
                     <HeroSection />
                     <AskAI />
-                    <PersonalizedSections />
+                    <Suspense fallback={null}>
+                        <PersonalizedSections />
+                    </Suspense>
                     <PublicSections />
                 </div>
             </div>

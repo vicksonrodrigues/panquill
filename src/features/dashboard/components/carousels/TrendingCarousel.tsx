@@ -66,11 +66,12 @@ export async function TrendingCarousel() {
                         href={r.url}
                         className="group border-border bg-card hover:border-primary/45 flex h-full w-full flex-col overflow-hidden rounded-md border transition-all hover:-translate-y-0.5 hover:shadow-lg"
                     >
-                        <div className="bg-muted relative aspect-[4/3] w-full">
+                        <div className="bg-muted relative aspect-4/3 w-full">
                             <Image
                                 src={r.image}
                                 alt={r.title}
                                 fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 className="object-cover object-center"
                             />
                             <span className="bg-primary text-primary-foreground absolute bottom-2 left-2 flex size-7 items-center justify-center rounded-full text-xs font-extrabold">
